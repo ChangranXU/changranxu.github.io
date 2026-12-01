@@ -2,18 +2,33 @@
   "scholar_id": "4_KIgHkAAAAJ",
   "name": "Changran Xu",
   "affiliation": "TheChinese University of Hong Kong",
-  "citedby": 186,
-  "citedby5y": 186,
-  "hindex": 6,
-  "hindex5y": 6,
+  "citedby": 199,
+  "citedby5y": 199,
+  "hindex": 7,
+  "hindex5y": 7,
   "i10index": 6,
   "i10index5y": 6,
   "cites_per_year": {
     "2024": 6,
     "2025": 56,
-    "2026": 123
+    "2026": 136
   },
   "publications": [
+    {
+      "id": "4_KIgHkAAAAJ:UeHWp8X0CEIC",
+      "title": "DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model",
+      "year": "2025",
+      "citations": 48,
+      "authors": [
+        "Y Liu",
+        "XU Changran",
+        "Y Zhou",
+        "Z Li",
+        "Q Xu"
+      ],
+      "venue": "The Thirteenth International Conference on Learning Representations",
+      "arxiv_id": null
+    },
     {
       "id": "4_KIgHkAAAAJ:W7OEmFMy1HYC",
       "title": "From droplets to diagnosis: AI-driven imaging and system integration in digital nucleic acid amplification testing",
@@ -35,25 +50,10 @@
       "arxiv_id": null
     },
     {
-      "id": "4_KIgHkAAAAJ:UeHWp8X0CEIC",
-      "title": "DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model",
-      "year": "2025",
-      "citations": 41,
-      "authors": [
-        "Y Liu",
-        "XU Changran",
-        "Y Zhou",
-        "Z Li",
-        "Q Xu"
-      ],
-      "venue": "The Thirteenth International Conference on Learning Representations",
-      "arxiv_id": null
-    },
-    {
       "id": "4_KIgHkAAAAJ:IjCSPb-OGe4C",
       "title": "Deepcircuitx: A comprehensive repository-level dataset for rtl code understanding, generation, and ppa analysis",
       "year": "2025",
-      "citations": 32,
+      "citations": 34,
       "authors": [
         "Z Li",
         "C Xu",
@@ -73,7 +73,7 @@
       "id": "4_KIgHkAAAAJ:u5HHmVD_uO8C",
       "title": "Evaluating text-to-image generative models: An empirical study on human image synthesis",
       "year": "2024",
-      "citations": 25,
+      "citations": 26,
       "authors": [
         "M Chen",
         "Y Liu",
@@ -91,7 +91,7 @@
       "id": "4_KIgHkAAAAJ:Y0pCki6q_DkC",
       "title": "Deeprtl2: A versatile model for rtl-related tasks",
       "year": "2025",
-      "citations": 16,
+      "citations": 18,
       "authors": [
         "Y Liu",
         "H Zhang",
@@ -126,7 +126,7 @@
       "id": "4_KIgHkAAAAJ:WF5omc3nYNoC",
       "title": "CktEvo: Repository-Level RTL Code Benchmark for Design Evolution",
       "year": "2026",
-      "citations": 6,
+      "citations": 7,
       "authors": [
         "Z Shi",
         "J Wang",
@@ -184,5 +184,5 @@
     }
   ],
   "fetched_via": "html",
-  "updated": "2026-11-07 18:01:42 UTC"
+  "updated": "2026-12-01 14:04:13 UTC"
 }
