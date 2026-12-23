@@ -20,10 +20,27 @@
     --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
     --serif: "Source Serif 4", Charter, Georgia, "Songti SC", serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --gutter: clamp(20px, 4vw, 48px);
-    --gap: clamp(20px, 3vw, 40px);       /* column gap of the shared three-column grid */
+    /* Fluid scale: sizes ease with the window instead of jumping at breakpoints. */
+    --gutter: clamp(20px, 5vw, 64px);
+    --gap: clamp(20px, 2.8vw, 40px);
+    --space: clamp(56px, 7.5vw, 96px);                      /* between sections */
+    --text-title: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);    /* page and name headings */
+    --text-section: clamp(1.375rem, 1.2rem + .75vw, 1.875rem);
+    --text-lead: clamp(1.25rem, 1.08rem + .75vw, 1.75rem);  /* first tile */
+    --text-tile: clamp(1.0625rem, 1.02rem + .2vw, 1.1875rem);
+    --text-body: clamp(1rem, .97rem + .16vw, 1.125rem);
+    --text-small: clamp(.9375rem, .92rem + .08vw, 1rem);
     --radius: 8px;
     --ease: cubic-bezier(.2, .8, .2, 1);
+}
+/* Browsers without light-dark() (before 2024) get the light theme. */
+@supports not (color: light-dark(#fff, #000)) {
+    :root {
+        --paper: #faf9f5; --paper-2: #f1efe7; --ink: #191917; --ink-2: #44433e; --ink-3: #6a685f;
+        --rule: #e4e1d6; --rule-strong: #d3cfc1; --accent: #2f5590; --link-line: rgba(47, 85, 144, .38);
+        --lamp: #f2dc92; --art-margin: #e6b8a2; --deep: #22314a;
+    }
+    .theme-toggle { display: none !important; }
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -53,12 +70,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 html:not(.js) .js-only { display: none; }
 
 .wrap { width: 100%; max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
-main { flex: 1; padding-bottom: clamp(72px, 9vw, 120px); }
+main { flex: 1; padding-bottom: calc(var(--space) * 1.2); }
 .icon { width: 18px; height: 18px; flex: none; }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 8px 14px; background: var(--ink); color: var(--paper); border-radius: var(--radius); }
 .skip-link:focus { top: 12px; }
 
-/* One grid for every section. The first column holds pictures and labels,
+/* One grid for every section. On wide screens the first column holds pictures and labels,
    text starts on the second column line, and dates end on the right edge. */
 .hero, .gallery, .rows, .post-rows li, .pub, .footer__inner {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap);
@@ -112,13 +129,13 @@ html:not(.js) .theme-toggle { display: none; }
 /* ---------- Hero ----------
    Both columns start and end on the same lines: the portrait takes up the difference
    (never taller than square) and the affiliation rests on the bottom edge. */
-.hero { padding-top: clamp(32px, 5vw, 64px); }
+.hero { padding-top: clamp(24px, 4.5vw, 64px); }
 .hero__aside { display: flex; flex-direction: column; container-type: inline-size; }
 .hero__portrait { flex: 1000 1 0; width: 100%; height: 0; min-height: 180px; max-height: 100cqw; object-fit: cover; object-position: 50% 12%; border-radius: var(--radius); }
 .hero__facts { display: flex; flex: 1 0 auto; flex-direction: column; margin-top: 16px; }
 .hero__main { grid-column: 2 / -1; }
-.hero h1 { font-size: clamp(2.25rem, 4.6vw, 3.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: .035em; text-box: trim-start cap alphabetic; }
-.hero__bio { display: grid; gap: 18px; margin-top: 24px; font-size: 1.125rem; line-height: 1.65; color: var(--ink-2); }
+.hero h1 { font-size: var(--text-title); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: .035em; text-box: trim-start cap alphabetic; }
+.hero__bio { display: grid; gap: 18px; margin-top: 24px; font-size: var(--text-body); line-height: 1.65; color: var(--ink-2); }
 .hero__bio p:last-child { text-box: trim-end cap alphabetic; }
 .hero__bio a { color: var(--ink); }
 .hero__bio strong { font-weight: 600; color: var(--ink); }
@@ -131,33 +148,32 @@ html:not(.js) .theme-toggle { display: none; }
 .affiliation strong { display: block; color: var(--ink); font-weight: 600; }
 
 /* ---------- Sections ---------- */
-.section { padding-top: clamp(56px, 8vw, 96px); }
+.section { padding-top: var(--space); container-type: inline-size; }
 .section__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 24px; }
-.section__head h2 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); font-weight: 700; }
+.section__head h2 { font-size: var(--text-section); font-weight: 700; }
 .section__head .more { margin-left: auto; margin-right: -3px; }
 
 /* ---------- Gallery ----------
-   Tiles in a row share their lines: image edges, date, title, venue, summary and links. */
-.tile { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
-.tile:nth-child(n + 3) { margin-top: 48px; }
+   Text flows straight under each image at a comfortable measure. Images in a row are equally
+   tall, so titles start level, and links sit on the bottom edge of the row. */
+.gallery { row-gap: clamp(36px, 4.5vw, 56px); }
+.tile { display: flex; flex-direction: column; min-width: 0; }
 .tile--lead { grid-column: span 2; }
-.tile__body { display: contents; }
-.tile__media { grid-row: 1; }
-.tile .meta { grid-row: 2; margin-top: 14px; }
-.tile h3 { grid-row: 3; margin-top: 6px; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
-.tile .venue { grid-row: 4; margin-top: 8px; }
-.tile__text { grid-row: 5; margin-top: 8px; font-size: .9375rem; line-height: 1.55; color: var(--ink-2); }
-.tile .pub-links { grid-row: 6; }
-.tile--lead h3 { font-size: clamp(1.375rem, 2.5vw, 1.75rem); line-height: 1.2; }
-.tile--lead .tile__text { font-size: 1rem; }
+.tile__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding-top: 14px; }
+.tile h3 { margin-top: 6px; font-size: var(--text-tile); font-weight: 700; line-height: 1.3; }
+.tile .venue { margin-top: 8px; }
+.tile__text { max-width: 36em; margin-top: 8px; font-size: var(--text-small); line-height: 1.55; color: var(--ink-2); }
+.tile .pub-links { margin-top: auto; padding-top: 12px; }
+.tile--lead h3 { max-width: 22em; font-size: var(--text-lead); line-height: 1.2; }
+.tile--lead .tile__text { max-width: 34em; font-size: var(--text-body); }
 .gallery--single .tile--lead { grid-column: 1 / -1; }
 .tile h3 a:hover, .pub h3 a:hover { color: var(--accent); }
 
 .tile__media, .pub__media, .post-cover { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--paper-2); }
-.tile__media { aspect-ratio: 8 / 5; }
-.tile--lead .tile__media { aspect-ratio: 9 / 5; }
-.tile--side .tile__media { aspect-ratio: auto; } /* takes its height from the lead image */
-.gallery--single .tile__media { aspect-ratio: 5 / 2; }
+.tile__media { flex: none; aspect-ratio: 8 / 5; }
+/* The first row shares one height: that of the two-column image at 9:5. */
+.tile--lead .tile__media, .tile--side .tile__media { aspect-ratio: auto; height: calc((200cqw - var(--gap)) / 5.4); }
+.gallery--single .tile__media { aspect-ratio: 5 / 2; height: auto; }
 .art, .tile__media img, .pub__media img, .post-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
 .tile__media:hover .art, .tile__media:hover img, .pub__media:hover .art, .pub__media:hover img { transform: scale(1.025); }
 
@@ -205,8 +221,8 @@ html:not(.js) .theme-toggle { display: none; }
 
 /* ---------- Inner pages ---------- */
 .page-head { padding-top: clamp(40px, 6vw, 72px); }
-.page-head h1 { font-size: clamp(2.25rem, 4.6vw, 3.25rem); font-weight: 800; letter-spacing: -.03em; }
-.page-head__quote { margin-top: 12px; font-size: 1.125rem; color: var(--ink-2); }
+.page-head h1 { font-size: var(--text-title); font-weight: 800; letter-spacing: -.03em; }
+.page-head__quote { margin-top: 12px; font-size: var(--text-body); color: var(--ink-2); }
 .page-head + .blog-empty { margin-top: 40px; }
 .filters { container: filters / inline-size; margin-top: 36px; }
 .filters__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
@@ -244,24 +260,24 @@ html:not(.js) .theme-toggle { display: none; }
 }
 
 .year { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule-strong); }
-.year > h2 { margin-bottom: 24px; font-size: 1.5rem; font-weight: 700; }
+.year > h2 { margin-bottom: 24px; font-size: var(--text-section); font-weight: 700; }
 .pub { padding-block: 32px; border-top: 1px solid var(--rule); }
 .pub:first-child, .pub.is-first { padding-top: 0; border-top: 0; }
 .pub__media { aspect-ratio: 8 / 5; align-self: start; }
 .pub__body { grid-column: 2 / -1; }
 .pub__body > :first-child { text-box: trim-start cap alphabetic; }
-.pub h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.pub h3 { font-size: var(--text-tile); font-weight: 700; line-height: 1.3; }
 .pub__authors { margin-top: 10px; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
 .pub__authors strong { color: var(--ink); font-weight: 700; }
 .pub__authors a:hover { color: var(--accent); }
 .eq-note { color: var(--ink-3); white-space: nowrap; }
 .pub .venue { margin-top: 2px; }
-.pub__summary { margin-top: 10px; color: var(--ink-2); }
+.pub__summary { max-width: 44em; margin-top: 10px; font-size: var(--text-small); color: var(--ink-2); }
 
 /* ---------- Posts ---------- */
 .post { padding-top: clamp(28px, 4vw, 48px); }
 .post-head { max-width: 720px; margin-inline: auto; }
-.post-head h1 { margin-top: 24px; font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; letter-spacing: -.028em; line-height: 1.1; }
+.post-head h1 { margin-top: 24px; font-size: var(--text-title); font-weight: 800; letter-spacing: -.028em; line-height: 1.1; }
 .post-lede { margin-top: 16px; font-size: 1.25rem; line-height: 1.45; color: var(--ink-2); }
 .post-head .meta { margin-top: 20px; }
 .post-cover { max-width: 720px; margin: 36px auto 0; aspect-ratio: 2 / 1; }
@@ -335,29 +351,61 @@ html:not(.js) .theme-toggle { display: none; }
     @keyframes swim { 25% { transform: rotate(-9deg); } 65% { transform: rotate(6deg); } }
 }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 960px) {
-    .tile:not(.tile--lead) .tile__text { display: none; }
+/* ---------- Tablets ----------
+   The gallery goes to two columns first, before its text gets cramped. */
+@media (max-width: 1080px) {
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile--lead { grid-column: 1 / -1; }
+    .tile--lead .tile__media { height: auto; aspect-ratio: 9 / 5; }
+    .tile--side .tile__media { height: auto; aspect-ratio: 8 / 5; }
+    /* An odd one out at the end fills its row. */
+    .gallery .tile:last-child:nth-child(even) { grid-column: 1 / -1; }
+    .gallery .tile:last-child:nth-child(even) .tile__media { aspect-ratio: 2 / 1; }
 }
-@media (max-width: 720px) {
+@media (max-width: 920px) {
+    /* The portrait sits beside the name, and the introduction runs the full width below. */
+    .hero {
+        --photo: clamp(208px, 25vw, 232px);
+        grid-template: "photo name" auto "photo role" auto "photo links" 1fr "bio bio" auto / var(--photo) minmax(0, 1fr);
+        column-gap: clamp(20px, 4vw, 36px);
+    }
+    .hero__aside, .hero__facts, .hero__main { display: contents; }
+    .hero__portrait { grid-area: photo; height: var(--photo); min-height: 0; max-height: none; }
+    .hero h1 { grid-area: name; }
+    .affiliation { grid-area: role; margin-top: 16px; padding-top: 0; border-top: 0; font-size: .9375rem; }
+    .affiliation p { text-box: normal; }
+    .hero .links { grid-area: links; align-self: end; margin: 12px 0 -5px; }
+    .hero__bio { grid-area: bio; margin-top: 28px; }
+
+    .rows, .post-rows li { grid-template-columns: 148px minmax(0, 1fr); }
+    .blog-empty { --margin: 148px; }
+    .pub { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .footer__inner { display: block; }
+    .footer__main { margin-top: 14px; }
+}
+
+/* ---------- Phones: one column ---------- */
+@media (max-width: 640px) {
     .topbar__inner { min-height: 60px; gap: 18px; }
     .brand { font-size: 1rem; gap: 8px; }
     .nav { gap: 18px; }
     .nav a { font-size: .9375rem; }
     .nav a:first-child { display: none; } /* the name already links home */
 
-    /* One column: everything shares the left and right page edges. */
-    .gallery, .tile, .rows, .post-rows li, .pub, .footer__inner { display: block; }
-    .hero { display: flex; flex-direction: column; }
-    .hero__aside { display: contents; }
-    .hero__portrait { flex: none; order: -2; width: 116px; height: 116px; min-height: 0; max-height: none; }
-    .hero__main { order: -1; margin-top: 24px; }
-    .hero__bio { font-size: 1.0625rem; }
-    .hero__facts { margin-top: 26px; }
+    .hero {
+        --photo: clamp(92px, 27vw, 132px);
+        grid-template: "photo name" auto "photo role" 1fr "links links" auto "bio bio" auto / var(--photo) minmax(0, 1fr);
+        column-gap: 18px;
+    }
+    .affiliation { align-self: start; margin-top: 12px; font-size: .8125rem; }
+    .affiliation img { display: none; }
+    .hero .links { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 18px 0 0; }
+    .hero .links a { gap: 8px; }
+    .hero__bio { margin-top: 18px; }
 
+    .gallery, .rows, .post-rows li, .pub { display: block; }
     .tile + .tile { margin-top: 40px; }
-    .tile .tile__media { aspect-ratio: 8 / 5; }
-    .tile:not(.tile--lead) .tile__text { display: block; }
+    .tile--lead .tile__media { aspect-ratio: 8 / 5; }
 
     .rows > h3 { margin-right: 0; padding-bottom: 8px; }
     .rows > ul { padding-top: 0; border-top: 0; }
@@ -366,11 +414,9 @@ html:not(.js) .theme-toggle { display: none; }
     .blog-empty { --margin: 24px; --offset: 16px; }
     .post-rows a { display: block; }
 
-    .pub__body { margin-top: 20px; }
+    .pub__body { margin-top: 18px; }
     .pub__body:only-child { margin-top: 0; }
-    .footer__main { margin-top: 14px; }
 }
-
 @media (max-width: 400px) {
     .topbar__inner { gap: 14px; }
     .brand { gap: 7px; font-size: .9375rem; }

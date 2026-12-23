@@ -27,7 +27,9 @@
     if (calm.matches || !('IntersectionObserver' in window)) {
         targets.forEach(function (el) { el.classList.add('is-in'); });
     } else {
+        var reported = false;
         var seen = new IntersectionObserver(function (entries) {
+            reported = true;
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
                 entry.target.classList.add('is-in');
@@ -35,6 +37,10 @@
             });
         }, { rootMargin: '0px 0px -6% 0px' });
         targets.forEach(function (el) { seen.observe(el); });
+        /* Never leave content hidden if the browser does not report what is on screen. */
+        setTimeout(function () {
+            if (!reported) targets.forEach(function (el) { el.classList.add('is-in'); });
+        }, 1500);
     }
 
     /* "Show earlier items" */
