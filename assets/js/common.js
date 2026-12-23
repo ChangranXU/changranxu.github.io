@@ -47,8 +47,16 @@
 
     /* Publication filter, mirrored in the URL hash so areas can be linked to. */
     var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var track = document.querySelector('[data-chips]');
+    function movePill() {
+        var on = track.querySelector('[aria-pressed="true"]');
+        [['--x', on.offsetLeft], ['--y', on.offsetTop], ['--w', on.offsetWidth], ['--h', on.offsetHeight]].forEach(function (v) {
+            track.style.setProperty(v[0], v[1] + 'px');
+        });
+    }
     function apply(topic) {
         chips.forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.filter === topic)); });
+        movePill();
         document.querySelectorAll('[data-year]').forEach(function (year) {
             var any = false;
             year.querySelectorAll('[data-topic]').forEach(function (pub) {
@@ -57,6 +65,17 @@
                 any = any || !pub.hidden;
             });
             year.hidden = !any;
+        });
+    }
+    /* The list eases in on its own, so the buttons never wait for it. */
+    function settle() {
+        Array.prototype.filter.call(document.querySelectorAll('.pub'), function (pub) {
+            return pub.offsetParent && pub.getBoundingClientRect().top < innerHeight;
+        }).forEach(function (pub, i) {
+            pub.animate(
+                [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 340, delay: i * 45, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }
+            );
         });
     }
     function fromHash() {
@@ -69,11 +88,26 @@
             chip.addEventListener('click', function () {
                 var topic = chip.dataset.filter;
                 history.replaceState(null, '', topic === 'all' ? location.pathname : '#' + topic);
-                if (document.startViewTransition && !calm.matches) document.startViewTransition(function () { apply(topic); });
-                else apply(topic);
+                if (chip.getAttribute('aria-pressed') === 'true') return;
+                apply(topic);
+                if (!calm.matches) settle();
             });
         });
         addEventListener('hashchange', fromHash);
         fromHash();
+        /* When the font arrives or the window resizes, snap into place; glide only on a choice. */
+        var snap = function () {
+            track.classList.remove('is-ready');
+            movePill();
+            track.getBoundingClientRect();
+            track.classList.add('is-ready');
+        };
+        if ('ResizeObserver' in window) {
+            var fit = new ResizeObserver(snap);
+            chips.concat(track).forEach(function (el) { fit.observe(el); });
+        } else {
+            addEventListener('resize', snap);
+            snap();
+        }
     }
 })();

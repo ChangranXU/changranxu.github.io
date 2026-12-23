@@ -13,14 +13,17 @@ description: Papers on LLM agents, circuit intelligence, generative model evalua
 </header>
 
 <div class="filters">
-    <div class="chips js-only" role="group" aria-label="Filter by research area">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>{{ visible_pubs.size }}</span></button>
+    <div class="filters__row">
+    <div class="chips js-only" role="group" aria-label="Filter by research area" data-chips>
+        <span class="chips__pill" aria-hidden="true"></span>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="chip__count">{{ visible_pubs.size }}</span></button>
         {% for area in site.data.research %}
         {% assign papers = visible_pubs | where: "topic", area.id %}
-        <button type="button" class="chip" data-filter="{{ area.id }}" aria-pressed="false">{{ area.name }} <span>{{ papers.size }}</span></button>
+        <button type="button" class="chip" data-filter="{{ area.id }}" aria-pressed="false"><span class="chip__full">{{ area.name }}</span><span class="chip__short">{{ area.short | default: area.name }}</span> <span class="chip__count">{{ papers.size }}</span></button>
         {% endfor %}
     </div>
     {% if gs.citedby %}<p class="count">{{ gs.citedby }} citations, h-index {{ gs.hindex }}</p>{% endif %}
+    </div>
 </div>
 
 {% for year in pubs_by_year %}

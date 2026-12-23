@@ -30,7 +30,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+html { scrollbar-gutter: stable; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body {
     display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
     margin: 0;
@@ -208,13 +208,40 @@ html:not(.js) .theme-toggle { display: none; }
 .page-head h1 { font-size: clamp(2.25rem, 4.6vw, 3.25rem); font-weight: 800; letter-spacing: -.03em; }
 .page-head__quote { margin-top: 12px; font-size: 1.125rem; color: var(--ink-2); }
 .page-head + .blog-empty { margin-top: 40px; }
-.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 36px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 6px 14px; border: 1px solid var(--rule-strong); border-radius: 50px; font-size: .9375rem; font-weight: 600; color: var(--ink-2); transition: background .2s, color .2s, border-color .2s; }
-.chip span { margin-left: 4px; font-weight: 500; color: var(--ink-3); }
-.chip:hover { border-color: var(--ink-3); color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.chip[aria-pressed="true"] span { color: inherit; opacity: .7; }
+.filters { container: filters / inline-size; margin-top: 36px; }
+.filters__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+/* Segmented filter: one pill glides to the chosen area (positioned in common.js).
+   Every option stays on one line: labels shorten first, then the counts drop on phones. */
+.chips { position: relative; display: flex; flex-wrap: wrap; row-gap: 2px; padding: 4px; border-radius: 24px; background: var(--paper-2); }
+.chips__pill {
+    position: absolute; top: 0; left: 0; width: var(--w, 0); height: var(--h, 0);
+    border-radius: 50px; background: var(--ink); transform: translate(var(--x, 0), var(--y, 0));
+}
+.chip {
+    position: relative; padding: 7px 16px; border-radius: 50px;
+    font-size: .9375rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
+}
+.chip__short { display: none; }
+.chip__count { margin-left: 5px; font-size: .8125rem; font-weight: 500; opacity: .68; }
+.chip[aria-pressed="true"] { color: var(--paper); }
+.chip:focus-visible { outline-offset: 0; border-radius: 50px; }
+@media (hover: hover) {
+    .chip:not([aria-pressed="true"]):hover { color: var(--ink); background: light-dark(#e6e3d8, #302d28); }
+}
+@container filters (max-width: 850px) {
+    .chip__full { display: none; }
+    .chip__short { display: inline; }
+}
+@container filters (max-width: 540px) {
+    /* One line across the full width; spare room is shared equally between the options. */
+    .chips { flex: 1 0 100%; }
+    .chip { flex: 1 0 auto; padding: 9px 10px; }
+}
+@container filters (max-width: 430px) {
+    .chip { padding-inline: 4px; font-size: .875rem; }
+    .chip__count { display: none; }
+}
 
 .year { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule-strong); }
 .year > h2 { margin-bottom: 24px; font-size: 1.5rem; font-weight: 700; }
@@ -227,7 +254,7 @@ html:not(.js) .theme-toggle { display: none; }
 .pub__authors { margin-top: 10px; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
 .pub__authors strong { color: var(--ink); font-weight: 700; }
 .pub__authors a:hover { color: var(--accent); }
-.eq-note { color: var(--ink-3); }
+.eq-note { color: var(--ink-3); white-space: nowrap; }
 .pub .venue { margin-top: 2px; }
 .pub__summary { margin-top: 10px; color: var(--ink-2); }
 
@@ -295,6 +322,10 @@ html:not(.js) .theme-toggle { display: none; }
     .js :is([data-reveal], .pub__media, .post-cover):not(.is-in) .art-step { opacity: 0; }
     .js .is-in .art-step { transition: opacity .35s ease calc(.3s + var(--i, 0) * .14s); }
 
+    .chips.is-ready .chips__pill { transition: transform .38s var(--ease), width .38s var(--ease), height .38s var(--ease); }
+    .chip { transition: color .2s ease, background-color .15s ease, transform .3s var(--ease); }
+    .chip:active { transform: scale(.955); transition-duration: .2s, .15s, .08s; }
+
     .art-pulse { transform-box: fill-box; transform-origin: center; }
     a:hover > .art .art-pulse { animation: pulse .6s var(--ease) calc(var(--i, 0) * 70ms); }
     .art-caret { animation: blink 1.1s steps(1) infinite; }
@@ -338,6 +369,17 @@ html:not(.js) .theme-toggle { display: none; }
     .pub__body { margin-top: 20px; }
     .pub__body:only-child { margin-top: 0; }
     .footer__main { margin-top: 14px; }
+}
+
+@media (max-width: 400px) {
+    .topbar__inner { gap: 14px; }
+    .brand { gap: 7px; font-size: .9375rem; }
+    .brand img { width: 26px; height: 26px; }
+    .nav { gap: 14px; }
+    .nav a { font-size: .875rem; }
+}
+@media (max-width: 345px) {
+    .brand { gap: 0; font-size: 0; } /* icon only; the name is still read by screen readers */
 }
 
 @media print {

@@ -1,10 +1,16 @@
 # Research areas used as filters on the publications page.
 # Set `topic: <id>` in a file under _publications/ to place a paper in an area.
+# `short` is the label used where space is tight. Keep these to one short word so all
+# of them fit on one line on a phone.
 - id: agents
   name: LLM agents
+  short: Agents
 - id: circuits
   name: Circuit intelligence
+  short: Circuits
 - id: generative
   name: Generative model evaluation
+  short: GenAI
 - id: biomedical
   name: Biomedical imaging
+  short: Biomed
