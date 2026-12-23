@@ -1,0 +1,10 @@
+{%- assign item = include.item -%}
+{%- assign gs_pub = site.data.google_scholar.publications | where: "id", item.scholar_pub_id | first -%}
+<p class="pub-links">
+    {% for link in item.links %}
+    <a href="{{ link[1].url | default: link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>
+    {% endfor %}
+    {% if gs_pub.citations > 0 %}
+    <a class="pub-links__cites" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.profile.gscholar }}&citation_for_view={{ item.scholar_pub_id }}" target="_blank" rel="noopener">Cited by {{ gs_pub.citations }}</a>
+    {% endif %}
+</p>

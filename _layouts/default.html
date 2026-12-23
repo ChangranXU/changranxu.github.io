@@ -2,48 +2,48 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{{ page.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- assign name = site.data.profile.name -%}
+    {%- capture doc_title -%}{% if page.url == '/' %}{{ name }}{% else %}{{ page.title }} | {{ name }}{% endif %}{%- endcapture -%}
+    {%- assign description = page.description | default: site.data.profile.description | strip_html | strip %}
+    <title>{{ doc_title }}</title>
+    <meta name="description" content="{{ description | escape }}">
+    <link rel="canonical" href="{{ page.url | replace: '.html', '' | absolute_url }}">
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ doc_title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ page.url | replace: '.html', '' | absolute_url }}">
+    <meta property="og:image" content="{{ page.cover | default: site.data.profile.portrait_url | absolute_url }}">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" />
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css"> -->
+    <script>
+        /* Runs before first paint so the saved theme never flashes. */
+        (function (d) {
+            d.classList.add('js');
+            try { var t = localStorage.getItem('theme'); if (t) d.dataset.theme = t; } catch (e) {}
+        })(document.documentElement);
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/global.css">
-    <!-- ICON -->
-    <link rel="shortcut icon" href="assets/images/etc/favicon.ico" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800{% if page.layout == 'post' %}&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700{% endif %}&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+    <link rel="icon" href="{{ '/assets/images/etc/favicon.ico' | relative_url }}?v=3" sizes="32x32">
+    <link rel="icon" href="{{ '/assets/images/etc/icon.svg' | relative_url }}?v=3" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ '/assets/images/etc/apple-icon-180x180.png' | relative_url }}?v=3">
+    <link rel="manifest" href="{{ '/assets/images/etc/manifest.json' | relative_url }}">
 </head>
 
-<body class="site-body" {{ page.body_attr }}>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
     {% include navbar.html %}
-    <main class="container site-container">
-        {{content}}
+    <main id="main" class="wrap">
+        {{ content }}
     </main>
     {% include footer.html %}
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js" integrity="sha512-XKa9Hemdy1Ui3KSGgJdgMyYlUg1gM+QhL6cnlyTe2qzMCYm4nAZ1PsVerQzTTXzonUR+dmswHqgJPuwCq1MaAg==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/github-buttons/2.14.2/buttons.min.js" integrity="sha512-OYwZx04hKFeFNYrWxIyo3atgGpb+cxU0ENWBZs72X7T9U+NoHPM1ftUn/Mfw7dRDXrqWA6M1wBg6z6fGE32aeA==" crossorigin="anonymous"></script>
-    <script src="assets/js/common.js"></script>
-
-    <!-- Coze -->
-<!--     <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/0.1.0-beta.6/libs/cn/index.js"></script>
-    <script>
-      new CozeWebSDK.WebChatClient({
-        config: {
-          bot_id: '7417394284674301961',
-        },
-        componentProps: {
-          title: 'Coze',
-        },
-      });
-    </script> -->
+    <script src="{{ '/assets/js/common.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    {% if page.math %}
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+    {% endif %}
 </body>
 </html>

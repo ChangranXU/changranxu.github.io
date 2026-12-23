@@ -1,16 +1,12 @@
 <footer class="footer">
-    <div class="container">
-        <div class="row my-3">
-            <div class="col-6">
-                <div class="text-muted">
-                    <i>Last updated: {{ "now" | date: "%b %Y" }}</i>
-                </div>
-            </div>
-            <div class="col-6">
-                <div class="text-right text-muted">
-                    {{ site.data.profile.footer_text }}
-                </div>
-            </div>
+    <div class="wrap footer__inner">
+        <p class="footer__name">{{ site.data.profile.name }}</p>
+        <div class="footer__main">
+            {% include profile_links.html %}
+            <p class="footer__meta">
+                <span>{{ site.data.profile.footer_text }}</span>
+                <span>Last updated {{ "now" | date: "%b %Y" }}</span>
+            </p>
         </div>
     </div>
 </footer>

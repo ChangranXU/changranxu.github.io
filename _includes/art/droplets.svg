@@ -1,0 +1,67 @@
+<svg class="art art--droplets" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="480" height="320" fill="#f0c6b1"/>
+<path d="M-10 64H396A32 32 0 0 1 396 128H84A32 32 0 0 0 84 192H396A32 32 0 0 1 396 256H-10" fill="none" stroke="#1f2937" stroke-width="35" stroke-linecap="butt"/><path d="M-10 64H396A32 32 0 0 1 396 128H84A32 32 0 0 0 84 192H396A32 32 0 0 1 396 256H-10" fill="none" stroke="#faf9f5" stroke-width="31.6"/>
+<circle cx="24" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="50.5" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="77" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="103.5" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="130" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="156.5" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="183" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="209.5" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="236" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="262.5" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="289" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="315.5" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="342" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="368.5" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="395" cy="64" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="418.9" cy="73.6" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="428" cy="97.7" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="416.3" cy="120.7" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="391.5" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="365" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="338.5" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="312" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="285.5" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="259" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="232.5" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="206" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="179.5" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="153" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="126.5" cy="128" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:5" cx="100" cy="128" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="73.7" cy="129.7" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:1" cx="54.7" cy="147.1" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="54.7" cy="172.8" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="73.6" cy="190.3" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="99.9" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:5" cx="126.4" cy="192" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="152.9" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="179.4" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="205.9" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="232.4" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="258.9" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="285.4" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="311.9" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="338.4" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="364.9" cy="192" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:3" cx="391.4" cy="192" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="416.3" cy="199.2" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="427.9" cy="222.2" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="419" cy="246.3" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="395.1" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="368.6" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="342.1" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="315.6" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="289.1" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:0" cx="262.6" cy="256" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="236.1" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="209.6" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:3" cx="183.1" cy="256" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="156.6" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="130.1" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="103.6" cy="256" r="9.5" fill="#a3b8da" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:1" cx="77.1" cy="256" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:2" cx="50.6" cy="256" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:3" cx="24.1" cy="256" r="9.5" fill="#d98263" stroke="#1f2937" stroke-width="1.5"/>
+</svg>

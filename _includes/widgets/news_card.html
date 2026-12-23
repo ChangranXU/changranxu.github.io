@@ -1,21 +1,25 @@
-{% assign news_by_year = site.news | sort: "date" | reverse | slice: 0, include.limit | group_by_exp: "item", "item.date | date: '%Y'" -%}
-
-<section class="site-section">
-    <div class="section-heading">
-        <h2><i class="fas fa-rss"></i> News</h2>
-    </div>
-
-    {% for year in news_by_year %}
-    <div class="news-group">
-        <div class="news-year">{{ year.name }}</div>
-        <div>
+{%- assign news_by_year = site.news | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" -%}
+{%- assign limit = include.limit | default: 6 -%}
+{%- assign shown = 0 -%}
+<section class="section" id="news">
+    <div class="section__head"><h2>News</h2></div>
+    <div class="rows rows--news" id="news-log">
+        {% for year in news_by_year %}
+        {% if shown >= limit %}{% assign extra_year = ' class="is-extra"' %}{% else %}{% assign extra_year = '' %}{% endif %}
+        <h3{{ extra_year }}>{{ year.name }}</h3>
+        <ul{{ extra_year }}>
             {% for item in year.items %}
-            <div class="news-item">
+            {% assign shown = shown | plus: 1 %}
+            <li{% if shown > limit %} class="is-extra"{% endif %}>
                 <div>{{ item.title }}</div>
-                <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %d" }}</time>
-            </div>
+                <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d" }}</time>
+            </li>
             {% endfor %}
-        </div>
+        </ul>
+        {% endfor %}
+        {% if site.news.size > limit %}
+        {% assign extra = site.news.size | minus: limit %}
+        <button class="more js-only" type="button" data-show-all="news-log">Show {{ extra }} earlier {% if extra == 1 %}item{% else %}items{% endif %}</button>
+        {% endif %}
     </div>
-    {% endfor %}
 </section>

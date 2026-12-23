@@ -1,9 +1,9 @@
-primary_name: "<h1>Changran Xu</h1>"
-secondary_name: ""
-navbar_name: "<img src='assets/images/etc/apple-icon.png' style='vertical-align: middle; width: 30px; height: auto;'/> Changran Xu's Homepage"
+name: Changran Xu
 
 positions:
-  - '<span class="no-break"><img src="assets/images/badges/cuhk_logo.png" alt="The Chinese University of Hong Kong" class="inline-badge"/></span> PhD Student, The Chinese University of Hong Kong'
+  - role: PhD student, Computer Science
+    org: The Chinese University of Hong Kong
+    logo: assets/images/badges/cuhk_logo.png
 
 email: "crxu@link.cuhk.edu.hk"
 gscholar: 4_KIgHkAAAAJ  # used by google_scholar_crawler
@@ -18,8 +18,18 @@ github: ChangranXU
 linkedin:
 # orcid: 0000-0000-0000-0000
 
-short_bio: >-
-  I am a PhD student in Computer Science at The Chinese University of Hong Kong. My research interests include <strong>LLMs, graph neural networks, machine learning, and circuit intelligence</strong>. I earned a BSc with First Class Honours from CUHK in 2024 and welcome research discussions and collaboration.
+# Shown in search results and link previews, not on the page.
+description: >-
+  Changran Xu is a PhD student in Computer Science at The Chinese University of Hong Kong, working on agent memory, recursive self-improvement and benchmark design.
+
+# One list item per paragraph: who you are, what you have built, what you are doing now.
+bio:
+  - >-
+    I am a second-year PhD student in Computer Science at <a href="https://www.cuhk.edu.hk/">The Chinese University of Hong Kong</a>, where I also received my BSc with <strong>First Class Honours</strong> in 2024. Before my PhD, I was an algorithm engineer at the National Center of Technology Innovation for EDA and a research assistant with <a href="https://scholar.google.com/citations?user=eSiKPqUAAAAJ&hl">Professor Qiang Xu</a>, working on large circuit models.
+  - >-
+    I lead <a href="https://changranxu.github.io/mem-use/">MemUse</a>, the <strong>first reference-free framework</strong> for judging whether LLM agents use the memory they are given and what follows when they do. I contribute to <a href="https://arbiteros.ai/">ArbiterOS</a>, a <strong>governance kernel</strong> for LLM agents. In hardware design, I co-developed <a href="https://doi.org/10.48550/arXiv.2502.15832">DeepRTL</a> (<strong>ICLR 2025 Spotlight</strong>), one model that both understands and generates Verilog, and <a href="https://doi.org/10.48550/arXiv.2503.14153">speculative decoding for Verilog</a> (<strong>DAC 2025</strong>), which speeds up code generation by up to 5.05x. Our dataset received an <strong>Honorable Mention</strong> at <a href="https://nvlabs.github.io/LLM4HWDesign/results.html">LLM4HWDesign @ ICCAD 2024</a>.
+  - >-
+    I am currently working on <strong>agent memory</strong>, <strong>recursive self-improvement (RSI)</strong>, and <strong>benchmark design</strong>. My broader interests include LLMs, graph neural networks, machine learning, and circuit intelligence. I welcome research discussions and collaboration.
 
 show_portrait: true
 portrait_url: assets/images/photos/ChangranXU.JPG
@@ -30,7 +40,7 @@ education:
 - name: The Chinese University of Hong Kong
   logo: assets/images/badges/cuhk_logo.png
   position: PhD in Computer Science
-  date: 2025.08 - 20??.??
+  date: 2025.08 - Present
 - name: The Chinese University of Hong Kong
   logo: assets/images/badges/cuhk_logo.png
   position: BSc Computer Science, First Class Honours

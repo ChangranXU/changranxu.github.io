@@ -1,0 +1,10 @@
+# Research areas used as filters on the publications page.
+# Set `topic: <id>` in a file under _publications/ to place a paper in an area.
+- id: agents
+  name: LLM agents
+- id: circuits
+  name: Circuit intelligence
+- id: generative
+  name: Generative model evaluation
+- id: biomedical
+  name: Biomedical imaging

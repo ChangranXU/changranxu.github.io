@@ -1,0 +1,34 @@
+<svg class="art art--arbiteros" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="480" height="320" fill="#22314a"/>
+<g fill="none" stroke="#faf9f5" stroke-width="1.6">
+<path d="M-10 44.2S14 53.4 34 46.1S58 58.6 78 45.4S102 48.1 122 35.4S146 47.2 166 48.2S210 42 236 42" opacity="0.9"/>
+<path class="art-draw" pathLength="1" style="--i:0.0" d="M270 42H490"/>
+<path d="M-10 68.3S14 72.2 34 60.2S58 61.1 78 62.1S102 67.9 122 66.6S146 47 166 61.6S210 65.6 236 65.6" opacity="0.9"/>
+<path class="art-draw" pathLength="1" style="--i:0.4" d="M270 65.6H490"/>
+<path d="M-10 85.2S14 105.4 34 92.9S58 83.1 78 93.4S102 80 122 90.8S146 71 166 82.2S210 89.2 236 89.2" opacity="0.55"/>
+<path d="M-10 119.5S14 100.1 34 108.8S58 132.5 78 118S102 112.9 122 119.3S146 116.5 166 115.3S210 112.8 236 112.8" opacity="0.9"/>
+<path class="art-draw" pathLength="1" style="--i:1.2" d="M270 112.8H490"/>
+<path d="M-10 131.1S14 152.3 34 139.1S58 155.9 78 141.9S102 128.4 122 134.5S146 121.4 166 131.4S210 136.4 236 136.4" opacity="0.9"/>
+<path class="art-draw" pathLength="1" style="--i:1.6" d="M270 136.4H490"/>
+<path d="M-10 152.2S14 155.5 34 161.4S58 147.6 78 162.5S102 152.5 122 157.3S146 169.3 166 159.7S210 160 236 160" opacity="0.55"/>
+<path d="M-10 180.3S14 185.9 34 186.5S58 177 78 190.3S102 172.8 122 187.1S146 187.2 166 176.9S210 183.6 236 183.6" opacity="0.55"/>
+<path d="M-10 212.4S14 204.3 34 208.3S58 186.1 78 200.9S102 204 122 213.6S146 201.7 166 210.8S210 207.2 236 207.2" opacity="0.9"/>
+<path class="art-draw" pathLength="1" style="--i:2.8" d="M270 207.2H490"/>
+<path d="M-10 238.5S14 241.9 34 228.6S58 226.8 78 231.1S102 233.6 122 225.3S146 242.4 166 235S210 230.8 236 230.8" opacity="0.9"/>
+<path class="art-draw" pathLength="1" style="--i:3.2" d="M270 230.8H490"/>
+<path d="M-10 260.9S14 246.7 34 260.6S58 239.9 78 252.2S102 263.6 122 260.3S146 255.5 166 260.3S210 254.4 236 254.4" opacity="0.55"/>
+<path d="M-10 278.8S14 269.8 34 275.4S58 262.4 78 272.1S102 270.1 122 280.6S146 288.2 166 273.3S210 278 236 278" opacity="0.9"/>
+<path class="art-draw" pathLength="1" style="--i:4.0" d="M270 278H490"/>
+</g>
+<rect x="236" y="24" width="34" height="272" rx="6" fill="#faf9f5"/>
+<path d="M244 42H262" stroke="#22314a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M244 65.6H262" stroke="#22314a" stroke-width="2.4" stroke-linecap="round"/>
+<rect class="art-pulse" style="--i:0.8" x="247" y="83.2" width="12" height="12" rx="2" fill="#d98263"/>
+<path d="M244 112.8H262" stroke="#22314a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M244 136.4H262" stroke="#22314a" stroke-width="2.4" stroke-linecap="round"/>
+<rect class="art-pulse" style="--i:2.0" x="247" y="154" width="12" height="12" rx="2" fill="#d98263"/>
+<rect class="art-pulse" style="--i:2.4" x="247" y="177.6" width="12" height="12" rx="2" fill="#d98263"/>
+<path d="M244 207.2H262" stroke="#22314a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M244 230.8H262" stroke="#22314a" stroke-width="2.4" stroke-linecap="round"/>
+<rect class="art-pulse" style="--i:3.6" x="247" y="248.4" width="12" height="12" rx="2" fill="#d98263"/>
+<path d="M244 278H262" stroke="#22314a" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

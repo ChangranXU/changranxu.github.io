@@ -1,5 +1,7 @@
 homepage:
-  show_experience: true
-  show_news: true
   show_selected_publications: true
+  show_news: true
   num_news: 6
+  show_blog: true
+  num_posts: 6
+  show_experience: true

@@ -1,0 +1,10 @@
+{%- comment -%}
+Cover for a paper or post. `cover: path/to/image.png` uses an image;
+`art: name` uses the drawing in _includes/art/name.svg.
+{%- endcomment -%}
+{%- if include.item.cover -%}
+<img src="{{ include.item.cover | relative_url }}" alt="" loading="lazy" decoding="async">
+{%- else -%}
+{%- assign art = include.item.art | default: 'notes' -%}
+{%- include art/{{ art }}.svg -%}
+{%- endif -%}

@@ -1,20 +1,26 @@
-{% assign publications = include.publications %}
-<section class="site-section">
-    <div class="section-heading">
-        <h2>{% if include.title %}{{ include.title }}{% else %}<i class="fas fa-star"></i> Selected Publications{% endif %}</h2>
-        <div class="section-heading__actions">
-            <a href="publications">View all <i class="fas fa-angle-right"></i></a>
-            {% if site.data.profile.gscholar %}
-            <a href="https://scholar.google.com/citations?user={{ site.data.profile.gscholar }}&hl=en" target="_blank" rel="noopener">
-                <img src="https://img.shields.io/endpoint?url=https://changranxu.github.io/assets/results/gs_data_shieldsio.json&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations" alt="Google Scholar citations{% if site.data.google_scholar.citedby %}: {{ site.data.google_scholar.citedby }}{% endif %}">
-            </a>
-            {% endif %}
-        </div>
+{%- comment -%}Homepage gallery: a lead paper across two columns, one beside it, then rows of three.{%- endcomment -%}
+{%- assign publications = include.publications -%}
+{%- assign gs = site.data.google_scholar -%}
+<section class="section" id="publications">
+    <div class="section__head">
+        <h2>Selected publications</h2>
+        {% if gs.citedby %}<p class="count">{{ gs.citedby }} citations, h-index {{ gs.hindex }}</p>{% endif %}
+        <a class="more" href="{{ '/publications' | relative_url }}">All publications {% include icon.html name='arrow' %}</a>
     </div>
-
-    <div class="publication-list">
-        {% for item in publications limit:include.limit %}
-            {% include widgets/publication_item.html item=item %}
+    <div class="gallery">
+        {% for item in publications %}
+        {% assign area = site.data.research | where: "id", item.topic | first %}
+        {% assign href = item.links.Project | default: item.links.Paper %}
+        <article class="tile{% if forloop.first %} tile--lead{% elsif forloop.index == 2 %} tile--side{% endif %}" data-reveal style="--i:{{ forloop.index | modulo: 3 }}">
+            <a class="tile__media" href="{{ href }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% include cover.html item=item %}</a>
+            <div class="tile__body">
+                <p class="meta">{% if area %}<span>{{ area.name }}</span>{% endif %}<span>{{ item.date | date: "%b %Y" }}</span></p>
+                <h3><a href="{{ href }}" target="_blank" rel="noopener">{{ item.title | strip_html }}</a></h3>
+                <p class="venue">{{ item.pub }} {{ item.pub_last }}</p>
+                {% if item.summary %}<p class="tile__text">{{ item.summary }}</p>{% endif %}
+                {% include widgets/publication_links.html item=item %}
+            </div>
+        </article>
         {% endfor %}
     </div>
 </section>

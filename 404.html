@@ -1,7 +1,9 @@
 ---
-layout: prompt
-title: 404 - Page Not Found
+layout: default
+title: Page not found
+permalink: /404.html
 ---
-<h1 class="mt-5">404</h1>
-<p class="lead">The requested page could not be found.</p>
-<p><a href="/">Go home</a></p>
+<header class="page-head">
+    <h1>Page not found</h1>
+    <p class="page-head__quote">There is nothing at this address. Try the <a href="{{ '/' | relative_url }}">homepage</a> or the <a href="{{ '/publications' | relative_url }}">publications</a>.</p>
+</header>

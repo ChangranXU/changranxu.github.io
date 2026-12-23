@@ -1,4 +1,5 @@
 beautifulsoup4==4.12.3
 requests==2.32.3
 scholarly==1.5.1
+bibtexparser<2  # scholarly 1.5.1 cannot import bibtexparser 2
 PyYAML==6.0.2

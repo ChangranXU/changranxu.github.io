@@ -1,23 +1,16 @@
-<nav class="navbar navbar-expand-sm navbar-light fixed-top site-navbar">
-    <div class="container">
-        <a class="navbar-brand" href="./">
-            <img src="assets/images/etc/apple-icon.png" alt="">
-            <strong>Changran Xu</strong>
+<header class="topbar" data-topbar>
+    <div class="wrap topbar__inner">
+        <a class="brand" href="{{ '/' | relative_url }}">
+            <img src="{{ '/assets/images/etc/icon.svg' | relative_url }}?v=3" alt="" width="28" height="28">
+            {{ site.data.profile.name }}
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+        <nav class="nav" aria-label="Main">
+            {% for item in site.data.navigation.pages %}
+            <a href="{{ item.url | relative_url }}"{% if item.name == page.navbar_name %} class="is-active" aria-current="{% if page.layout == 'post' %}true{% else %}page{% endif %}"{% endif %}>{{ item.name }}</a>
+            {% endfor %}
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+            {% include icon.html name='sun' %}{% include icon.html name='moon' %}
         </button>
-
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-                {% for item in site.data.navigation.pages %}
-                <li class="nav-item {% if item.name == page.navbar_name %}active{% endif %}">
-                    <a class="nav-link" href="{{ item.url }}">{{ item.name }}
-                        {% if item.url == page.url %}<span class="sr-only">(current)</span>{% endif %}
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
     </div>
-</nav>
+</header>

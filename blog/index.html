@@ -1,0 +1,31 @@
+---
+layout: default
+title: Blog
+navbar_name: Blog
+description: Writing on research and engineering.
+---
+<header class="page-head">
+    <h1>Blog</h1>
+</header>
+{% if site.posts.size == 0 %}
+{% include widgets/blog_empty.html %}
+{% else %}
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in posts_by_year %}
+<section class="year">
+    <h2>{{ year.name }}</h2>
+    <div>
+        {% for post in year.items %}
+        <article class="pub">
+            <a class="pub__media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html item=post %}</a>
+            <div class="pub__body">
+                <p class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d" }}</time>{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</p>
+                <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                {% if post.description %}<p class="pub__summary">{{ post.description }}</p>{% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}
+{% endif %}

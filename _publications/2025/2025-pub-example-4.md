@@ -8,6 +8,10 @@ pub:            "IEEE International Conference on LLM-Aided Design (ICLAD)"
 pub_last:       '<span class="badge badge-pill badge-custom badge-dark">ICLAD</span>'
 pub_date:       "2025"
 scholar_pub_id: "4_KIgHkAAAAJ:IjCSPb-OGe4C"
+topic:          circuits
+art:            deepcircuitx
+summary: >-
+  An RTL dataset that spans repository, file, module and block levels, with chain-of-thought annotations, synthesized netlists and PPA metrics.
 
   
 authors:
@@ -24,7 +28,7 @@ authors:
   - Jieru Zhao
   - Zhufei Chu
   - Xiaoyan Yang
-  - Qiang Xu.
+  - Qiang Xu
 
 links:
   Paper: https://doi.org/10.48550/arXiv.2502.18297

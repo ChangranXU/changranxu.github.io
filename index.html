@@ -1,27 +1,14 @@
 ---
 layout: default
-title : Homepage
+title: Home
 navbar_name: Home
-num_selected: 10
 ---
+{% assign show = site.data.display.homepage %}
 {% include widgets/profile_card.html %}
-
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-    {% endif %}
+{% if show.show_selected_publications %}
+{% assign pubs = site.publications | where: "selected", true | where_exp: "item", "item.hidden != true" | sort: "date" | reverse %}
+{% include widgets/publication_card.html publications=pubs %}
 {% endif %}
-
-{% if site.data.display.homepage.show_experience %}
-{% include widgets/experience_card.html %}
-{% endif %}
-
-{% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | where: "selected", true | where_exp: "item", "item.hidden != true" | sort: "date" | reverse %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-    %}
-{% endif %}
+{% if show.show_news and site.news.size > 0 %}{% include widgets/news_card.html limit=show.num_news %}{% endif %}
+{% if show.show_blog %}{% include widgets/blog_card.html limit=show.num_posts %}{% endif %}
+{% if show.show_experience %}{% include widgets/experience_card.html %}{% endif %}

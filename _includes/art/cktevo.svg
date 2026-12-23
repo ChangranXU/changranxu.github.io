@@ -1,0 +1,36 @@
+<svg class="art art--cktevo" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="480" height="320" fill="#22314a"/>
+<path d="M24 262H456" stroke="#faf9f5" stroke-width="1.4" opacity=".5"/>
+<path d="M49.3 120v-9M49.3 248v9M28 141.3h-7M156 141.3h7M70.7 120v-9M70.7 248v9M28 162.7h-7M156 162.7h7M92 120v-9M92 248v9M28 184h-7M156 184h7M113.3 120v-9M113.3 248v9M28 205.3h-7M156 205.3h7M134.7 120v-9M134.7 248v9M28 226.7h-7M156 226.7h7" stroke="#faf9f5" stroke-width="1.6"/>
+<rect x="28" y="120" width="128" height="128" rx="6" fill="#faf9f5"/>
+<rect x="44" y="136" width="48" height="32" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="100" y="136" width="40" height="51.2" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="44" y="177.6" width="32" height="54.4" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="85.6" y="196.8" width="54.4" height="35.2" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<path d="M68 168V177.6M92 152H100M117.6 187.2V196.8M76 216H85.6" stroke="#22314a" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:0" cx="92" cy="262" r="5" fill="#22314a" stroke="#faf9f5" stroke-width="1.6"/>
+<path d="M193 146v-9M193 248v9M176 163h-7M278 163h7M210 146v-9M210 248v9M176 180h-7M278 180h7M227 146v-9M227 248v9M176 197h-7M278 197h7M244 146v-9M244 248v9M176 214h-7M278 214h7M261 146v-9M261 248v9M176 231h-7M278 231h7" stroke="#faf9f5" stroke-width="1.6"/>
+<rect x="176" y="146" width="102" height="102" rx="6" fill="#faf9f5"/>
+<rect x="188.8" y="158.8" width="38.2" height="25.5" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="233.4" y="158.8" width="31.9" height="40.8" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="188.8" y="191.9" width="25.5" height="43.4" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="221.9" y="207.2" width="43.4" height="28.1" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<path d="M207.9 184.2V191.9M227 171.5H233.4M247.4 199.6V207.2M214.2 222.5H221.9" stroke="#22314a" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:1" cx="227" cy="262" r="5" fill="#22314a" stroke="#faf9f5" stroke-width="1.6"/>
+<path d="M311.7 166v-9M311.7 248v9M298 179.7h-7M380 179.7h7M325.3 166v-9M325.3 248v9M298 193.3h-7M380 193.3h7M339 166v-9M339 248v9M298 207h-7M380 207h7M352.7 166v-9M352.7 248v9M298 220.7h-7M380 220.7h7M366.3 166v-9M366.3 248v9M298 234.3h-7M380 234.3h7" stroke="#faf9f5" stroke-width="1.6"/>
+<rect x="298" y="166" width="82" height="82" rx="6" fill="#faf9f5"/>
+<rect x="308.2" y="176.2" width="30.8" height="20.5" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="344.1" y="176.2" width="25.6" height="32.8" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="308.2" y="202.9" width="20.5" height="34.9" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="334.9" y="215.2" width="34.9" height="22.6" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<path d="M323.6 196.8V202.9M339 186.5H344.1M355.4 209.1V215.2M328.8 227.5H334.9" stroke="#22314a" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:2" cx="339" cy="262" r="5" fill="#22314a" stroke="#faf9f5" stroke-width="1.6"/>
+<path d="M410.7 184v-9M410.7 248v9M400 194.7h-7M464 194.7h7M421.3 184v-9M421.3 248v9M400 205.3h-7M464 205.3h7M432 184v-9M432 248v9M400 216h-7M464 216h7M442.7 184v-9M442.7 248v9M400 226.7h-7M464 226.7h7M453.3 184v-9M453.3 248v9M400 237.3h-7M464 237.3h7" stroke="#faf9f5" stroke-width="1.6"/>
+<rect x="400" y="184" width="64" height="64" rx="6" fill="#f2dc92"/>
+<rect x="408" y="192" width="24" height="16" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="436" y="192" width="20" height="25.6" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="408" y="212.8" width="16" height="27.2" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<rect x="428.8" y="222.4" width="27.2" height="17.6" rx="2" fill="none" stroke="#22314a" stroke-width="1.5"/>
+<path d="M420 208V212.8M432 200H436M444.8 217.6V222.4M424 232H428.8" stroke="#22314a" stroke-width="1.5"/>
+<circle class="art-pulse" style="--i:3" cx="432" cy="262" r="5" fill="#f2dc92" stroke="#faf9f5" stroke-width="1.6"/>
+<path class="art-draw" pathLength="1" style="--i:1" d="M92 90C190 100 300 172 428 162" fill="none" stroke="#d98263" stroke-width="2"/>
+</svg>

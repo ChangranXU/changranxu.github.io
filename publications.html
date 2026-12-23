@@ -1,40 +1,38 @@
 ---
 layout: default
-title : Publications
+title: Publications
 navbar_name: Publications
-body_attr: >-
-  data-spy="scroll" data-target="#navbar-year" data-offset="100"
+description: Papers on LLM agents, circuit intelligence, generative model evaluation and biomedical imaging.
 ---
-
-<blockquote class="page-quote">
-  Ideas are easy. Execution is everything.
-</blockquote>
-
 {% assign visible_pubs = site.publications | where_exp: "item", "item.hidden != true" %}
-{% assign pubs_by_year = visible_pubs | sort: "date" | reverse | group_by_exp: "item", "item.pub_date" %}
+{% assign pubs_by_year = visible_pubs | sort: "date" | reverse | group_by: "pub_date" %}
+{% assign gs = site.data.google_scholar %}
+<header class="page-head">
+    <h1>Publications</h1>
+    <p class="page-head__quote">Ideas are easy. Execution is everything.</p>
+</header>
 
-<div class="row">
-    <div class="col-12 col-lg-10">
-        {% for year in pubs_by_year %}
-        {% unless year.name == blank %}
-        <h2 class="year-heading" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <section class="site-section my-0">
-            {% for item in year.items %}
-                {% include widgets/publication_item.html item=item %}
-            {% endfor %}
-        </section>
-        {% endunless %}
+<div class="filters">
+    <div class="chips js-only" role="group" aria-label="Filter by research area">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>{{ visible_pubs.size }}</span></button>
+        {% for area in site.data.research %}
+        {% assign papers = visible_pubs | where: "topic", area.id %}
+        <button type="button" class="chip" data-filter="{{ area.id }}" aria-pressed="false">{{ area.name }} <span>{{ papers.size }}</span></button>
         {% endfor %}
     </div>
-
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top year-nav">
-            {% for year in pubs_by_year %}
-            {% unless year.name == blank %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
-            {% endunless %}
-            {% endfor %}
-        </div>
-    </div>
-
+    {% if gs.citedby %}<p class="count">{{ gs.citedby }} citations, h-index {{ gs.hindex }}</p>{% endif %}
 </div>
+
+{% for year in pubs_by_year %}
+{% unless year.name == blank %}
+<section class="year" data-year>
+    <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+    <div>
+        {% for item in year.items %}
+        {% include widgets/publication_item.html item=item %}
+        {% endfor %}
+    </div>
+</section>
+{% endunless %}
+{% endfor %}
+

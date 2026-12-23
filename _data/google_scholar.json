@@ -1,15 +1,15 @@
 {
-  "citedby": 199,
+  "citedby": 208,
   "hindex": 7,
   "i10index": 6,
-  "updated": "2026-12-01 14:04:13 UTC",
+  "updated": "2026-12-23 03:29:00 UTC",
   "scholar_id": "4_KIgHkAAAAJ",
   "publications": [
     {
       "id": "4_KIgHkAAAAJ:UeHWp8X0CEIC",
       "title": "DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model",
       "year": "2025",
-      "citations": 48,
+      "citations": 50,
       "authors": [
         "Y Liu",
         "XU Changran",
@@ -24,7 +24,7 @@
       "id": "4_KIgHkAAAAJ:W7OEmFMy1HYC",
       "title": "From droplets to diagnosis: AI-driven imaging and system integration in digital nucleic acid amplification testing",
       "year": "2025",
-      "citations": 44,
+      "citations": 46,
       "authors": [
         "Y Wei",
         "X Liu",
@@ -82,7 +82,7 @@
       "id": "4_KIgHkAAAAJ:Y0pCki6q_DkC",
       "title": "Deeprtl2: A versatile model for rtl-related tasks",
       "year": "2025",
-      "citations": 18,
+      "citations": 20,
       "authors": [
         "Y Liu",
         "H Zhang",
@@ -117,7 +117,7 @@
       "id": "4_KIgHkAAAAJ:WF5omc3nYNoC",
       "title": "CktEvo: Repository-Level RTL Code Benchmark for Design Evolution",
       "year": "2026",
-      "citations": 7,
+      "citations": 8,
       "authors": [
         "Z Shi",
         "J Wang",
@@ -128,6 +128,22 @@
       ],
       "venue": "arXiv",
       "arxiv_id": "2603.08718"
+    },
+    {
+      "id": "4_KIgHkAAAAJ:zYLM7Y9cAGgC",
+      "title": "Speculative Decoding for Verilog: Speed and Quality, All in One",
+      "year": "2025",
+      "citations": 4,
+      "authors": [
+        "C Xu",
+        "Y Liu",
+        "Y Zhou",
+        "S Huang",
+        "N Xu",
+        "Q Xu"
+      ],
+      "venue": "2025 62nd ACM/IEEE Design Automation Conference (DAC), 1-7",
+      "arxiv_id": null
     },
     {
       "id": "4_KIgHkAAAAJ:eQOLeE2rZwMC",
@@ -145,26 +161,10 @@
       "arxiv_id": "2510.13857"
     },
     {
-      "id": "4_KIgHkAAAAJ:zYLM7Y9cAGgC",
-      "title": "Speculative Decoding for Verilog: Speed and Quality, All in One",
-      "year": "2025",
-      "citations": 3,
-      "authors": [
-        "C Xu",
-        "Y Liu",
-        "Y Zhou",
-        "S Huang",
-        "N Xu",
-        "Q Xu"
-      ],
-      "venue": "2025 62nd ACM/IEEE Design Automation Conference (DAC), 1-7",
-      "arxiv_id": null
-    },
-    {
       "id": "4_KIgHkAAAAJ:_FxGoFyzp5QC",
       "title": "Delivered, Not Used: Evaluating Agent Memory at Its Point of Use",
       "year": "2026",
-      "citations": 0,
+      "citations": 1,
       "authors": [
         "C Xu",
         "Z Li",
@@ -179,7 +179,7 @@
       "id": "4_KIgHkAAAAJ:UeHWp8X0CEIC",
       "title": "DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model",
       "year": "2025",
-      "citations": 48,
+      "citations": 50,
       "authors": [
         "Y Liu",
         "XU Changran",
@@ -194,7 +194,7 @@
       "id": "4_KIgHkAAAAJ:W7OEmFMy1HYC",
       "title": "From droplets to diagnosis: AI-driven imaging and system integration in digital nucleic acid amplification testing",
       "year": "2025",
-      "citations": 44,
+      "citations": 46,
       "authors": [
         "Y Wei",
         "X Liu",
@@ -252,7 +252,7 @@
       "id": "4_KIgHkAAAAJ:Y0pCki6q_DkC",
       "title": "Deeprtl2: A versatile model for rtl-related tasks",
       "year": "2025",
-      "citations": 18,
+      "citations": 20,
       "authors": [
         "Y Liu",
         "H Zhang",
@@ -287,7 +287,7 @@
       "id": "4_KIgHkAAAAJ:WF5omc3nYNoC",
       "title": "CktEvo: Repository-Level RTL Code Benchmark for Design Evolution",
       "year": "2026",
-      "citations": 7,
+      "citations": 8,
       "authors": [
         "Z Shi",
         "J Wang",
@@ -298,6 +298,22 @@
       ],
       "venue": "arXiv",
       "arxiv_id": "2603.08718"
+    },
+    "4_KIgHkAAAAJ:zYLM7Y9cAGgC": {
+      "id": "4_KIgHkAAAAJ:zYLM7Y9cAGgC",
+      "title": "Speculative Decoding for Verilog: Speed and Quality, All in One",
+      "year": "2025",
+      "citations": 4,
+      "authors": [
+        "C Xu",
+        "Y Liu",
+        "Y Zhou",
+        "S Huang",
+        "N Xu",
+        "Q Xu"
+      ],
+      "venue": "2025 62nd ACM/IEEE Design Automation Conference (DAC), 1-7",
+      "arxiv_id": null
     },
     "4_KIgHkAAAAJ:eQOLeE2rZwMC": {
       "id": "4_KIgHkAAAAJ:eQOLeE2rZwMC",
@@ -314,27 +330,11 @@
       "venue": "arXiv",
       "arxiv_id": "2510.13857"
     },
-    "4_KIgHkAAAAJ:zYLM7Y9cAGgC": {
-      "id": "4_KIgHkAAAAJ:zYLM7Y9cAGgC",
-      "title": "Speculative Decoding for Verilog: Speed and Quality, All in One",
-      "year": "2025",
-      "citations": 3,
-      "authors": [
-        "C Xu",
-        "Y Liu",
-        "Y Zhou",
-        "S Huang",
-        "N Xu",
-        "Q Xu"
-      ],
-      "venue": "2025 62nd ACM/IEEE Design Automation Conference (DAC), 1-7",
-      "arxiv_id": null
-    },
     "4_KIgHkAAAAJ:_FxGoFyzp5QC": {
       "id": "4_KIgHkAAAAJ:_FxGoFyzp5QC",
       "title": "Delivered, Not Used: Evaluating Agent Memory at Its Point of Use",
       "year": "2026",
-      "citations": 0,
+      "citations": 1,
       "authors": [
         "C Xu",
         "Z Li",

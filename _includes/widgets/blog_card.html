@@ -1,0 +1,35 @@
+{%- comment -%}Fills itself from _posts/. Until the first post is published it holds the space with one quiet tile.{%- endcomment -%}
+{%- assign limit = include.limit | default: 6 -%}
+<section class="section" id="blog">
+    <div class="section__head">
+        <h2>Blog</h2>
+        {% if site.posts.size > 0 %}<a class="more" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name='arrow' %}</a>{% endif %}
+    </div>
+    {% if site.posts.size == 0 %}
+    {% include widgets/blog_empty.html %}
+    {% else %}
+    <div class="gallery{% if site.posts.size == 1 %} gallery--single{% endif %}">
+        {% for post in site.posts limit: 2 %}
+        <article class="tile{% if forloop.first %} tile--lead{% else %} tile--side{% endif %}" data-reveal style="--i:{{ forloop.index0 }}">
+            <a class="tile__media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html item=post %}</a>
+            <div class="tile__body">
+                <p class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
+                <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                {% if post.description %}<p class="tile__text">{{ post.description }}</p>{% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% if site.posts.size > 2 %}
+    {% assign rest = limit | minus: 2 %}
+    <ol class="post-rows">
+        {% for post in site.posts limit: rest offset: 2 %}
+        <li>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </li>
+        {% endfor %}
+    </ol>
+    {% endif %}
+    {% endif %}
+</section>

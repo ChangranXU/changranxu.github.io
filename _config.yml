@@ -14,7 +14,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://changranxu.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 # Build settings
 markdown: kramdown
@@ -33,8 +33,19 @@ plugins:
 #   - vendor/gems/
 #   - vendor/ruby/
 
-# timezone: Asia/Shanghai
+# Matches GitHub Pages, so dates look the same locally and online.
+timezone: Etc/UTC
 
 collections:
   - publications
   - news
+
+# Posts live in _posts/ and are published at /blog/<title>/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      navbar_name: Blog
+      permalink: /blog/:title/

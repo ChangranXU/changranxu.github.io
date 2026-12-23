@@ -1,41 +1,20 @@
-{%- assign authors = include.authors -%}
+{%- comment -%}A trailing * on a name marks equal contribution. Links and highlighting come from _data/authors.yml.{%- endcomment -%}
 {%- assign has_eq_contrib = false -%}
-{%- assign i = 0 -%}
-{%- for _key in authors -%}
-    {%- assign last_char = _key | slice: -1, 1%}
+{%- for _key in include.authors -%}
+    {%- assign last_char = _key | slice: -1, 1 -%}
+    {%- assign key = _key -%}
+    {%- assign mark = "" -%}
     {%- if last_char == "*" -%}
         {%- assign key = _key | split: "*" | first -%}
         {%- assign mark = "*" -%}
         {%- assign has_eq_contrib = true -%}
-    {%- else -%}
-        {%- assign key = _key -%}
-        {%- assign mark = "" -%}
     {%- endif -%}
-
     {%- assign info = site.data.authors[key] -%}
-
-    {%- if info['name'] -%}
-        {%- assign name = info['name'] -%}
-    {%- else -%}
-        {%- assign name = key -%}
+    {%- assign name = info.name | default: key -%}
+    {%- if info.bold -%}<strong>{{ name }}{{ mark }}</strong>
+    {%- elsif info.url -%}<a href="{{ info.url }}" target="_blank" rel="noopener">{{ name }}{{ mark }}</a>
+    {%- else -%}{{ name }}{{ mark }}
     {%- endif -%}
-
-    {%- if info['bold'] == true -%}
-        {%- assign display_name = name | append: mark | prepend: "<strong class='author-highlight'>" | append: "</strong><u>" | append: "</u>" -%}
-    {%- else -%}
-        {%- assign display_name = name | append: mark -%}
-    {%- endif -%}
-    
-    {%- if info['url'] -%}
-        <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
-    {%- else -%}
-        <span class="text-body">
-            {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
-        </span>
-    {%- endif -%}
-
+    {%- unless forloop.last -%}, {% endunless -%}
 {%- endfor -%}
-
-{%- if has_eq_contrib == true -%}
-<mark> (* <i> equal contribution</i>)</mark>
-{%- endif -%}
+{%- if has_eq_contrib %} <span class="eq-note">(* equal contribution)</span>{%- endif -%}

@@ -8,6 +8,10 @@ pub:            "ACM/IEEE Design Automation Conference (DAC)"
 pub_last:       ' <span class="badge badge-pill badge-custom badge-dark">DAC</span>'
 pub_date:       "2025"
 scholar_pub_id: "4_KIgHkAAAAJ:zYLM7Y9cAGgC"
+topic:          circuits
+art:            specdec
+summary: >-
+  Aligns decoding stops with Verilog syntax, reaching up to a 5.05x speedup in code generation and up to 17.19% higher pass@10 functional accuracy on RTLLM.
 
   
 authors:

@@ -1,4 +1,24 @@
-# academic-homepage
+# changranxu.github.io
+
+Personal academic homepage, built with Jekyll and published by GitHub Pages.
+
+## Editing
+
+| What | Where |
+| ---- | ----- |
+| Name, bio, links, education, awards | `_data/profile.yml` |
+| Research areas | `_data/research.yml` |
+| Homepage sections on or off | `_data/display.yml` |
+| News | one file per item in `_news/` |
+| Papers | one file per paper in `_publications/` |
+| Blog posts | `_posts/YYYY-MM-DD-title.md`, starting from `_drafts/post-template.md` |
+| Colours and type | the tokens at the top of `assets/css/global.css` |
+
+Optional fields for a paper: `topic` (an id from `_data/research.yml`), `summary`, and a cover, either `art` (a drawing in `_includes/art/`) or `cover` (an image path).
+
+Preview locally, drafts included, with `bundle exec jekyll serve --drafts`.
+
+## Template
 
 This is a GitHub Pages template for personal academic homepages. The template is based on [the creator's homepage](https://luost.me).
 

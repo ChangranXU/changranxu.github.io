@@ -1,0 +1,4 @@
+<li>
+    <div><strong>{{ include.title }}</strong>{% if include.sub != '' %}<span>{{ include.sub }}</span>{% endif %}</div>
+    <time>{{ include.date | replace: " - ", " – " }}</time>
+</li>

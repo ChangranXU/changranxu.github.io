@@ -8,6 +8,10 @@ pub:            "arXiv"
 pub_last:       ' <span class="badge badge-pill badge-custom badge-secondary">Preprint</span>'
 pub_date:       "2026"
 scholar_pub_id: "4_KIgHkAAAAJ:eQOLeE2rZwMC"
+topic:          agents
+art:            arbiteros
+summary: >-
+  Proposes Arbiter-K, which places the model inside a deterministic kernel that tracks data flow and stops unsafe actions. It reports 76% to 95% unsafe interception on OpenClaw and NanoBot.
 
   
 authors:

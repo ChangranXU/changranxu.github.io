@@ -1,0 +1,38 @@
+<svg class="art art--specdec" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="480" height="320" fill="#c3bd8f"/>
+<rect class="art-step" style="--i:0" x="34" y="40" width="34" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:0" x="73" y="40" width="34" height="22" rx="4" fill="#1f2937"/>
+<rect x="112" y="40" width="20" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="137" y="40" width="20" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+<rect class="art-step" style="--i:1" x="112" y="76" width="34" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:1" x="151" y="76" width="20" height="22" rx="4" fill="#1f2937"/>
+<rect x="176" y="76" width="26" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="207" y="76" width="14" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M34 87H105" stroke="#1f2937" stroke-width="1" opacity=".35"/>
+<rect class="art-step" style="--i:2" x="176" y="112" width="14" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:2" x="195" y="112" width="26" height="22" rx="4" fill="#1f2937"/>
+<rect x="226" y="112" width="20" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="251" y="112" width="14" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M34 123H169" stroke="#1f2937" stroke-width="1" opacity=".35"/>
+<rect class="art-step" style="--i:3" x="226" y="148" width="20" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:3" x="251" y="148" width="20" height="22" rx="4" fill="#1f2937"/>
+<rect x="276" y="148" width="14" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="295" y="148" width="20" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M34 159H219" stroke="#1f2937" stroke-width="1" opacity=".35"/>
+<rect class="art-step" style="--i:4" x="276" y="184" width="34" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:4" x="315" y="184" width="34" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:4" x="354" y="184" width="14" height="22" rx="4" fill="#1f2937"/>
+<rect x="373" y="184" width="26" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="404" y="184" width="20" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M34 195H269" stroke="#1f2937" stroke-width="1" opacity=".35"/>
+<rect class="art-step" style="--i:5" x="368" y="220" width="14" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:5" x="387" y="220" width="26" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:5" x="418" y="220" width="14" height="22" rx="4" fill="#1f2937"/>
+<rect x="437" y="220" width="26" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M34 231H361" stroke="#1f2937" stroke-width="1" opacity=".35"/>
+<rect class="art-step" style="--i:6" x="368" y="256" width="14" height="22" rx="4" fill="#1f2937"/>
+<rect class="art-step" style="--i:6" x="387" y="256" width="14" height="22" rx="4" fill="#1f2937"/>
+<rect x="406" y="256" width="14" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="425" y="256" width="26" height="22" rx="4" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M34 267H361" stroke="#1f2937" stroke-width="1" opacity=".35"/>
+</svg>

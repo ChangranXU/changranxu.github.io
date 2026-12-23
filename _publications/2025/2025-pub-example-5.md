@@ -8,6 +8,10 @@ pub:            "Findings of the Association for Computational Linguistics (ACL)
 pub_last:       ' <span class="badge badge-pill badge-custom badge-dark">ACL</span>'
 pub_date:       "2025"
 scholar_pub_id: "4_KIgHkAAAAJ:Y0pCki6q_DkC"
+topic:          circuits
+art:            deeprtl2
+summary: >-
+  A family of models that unifies generation and embedding tasks for RTL, including code search, functional equivalence checking and performance prediction.
 
   
 authors:

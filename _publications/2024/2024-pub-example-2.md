@@ -8,6 +8,10 @@ pub:            "Advanced Science"
 pub_last:       ' <span class="badge badge-pill badge-custom badge-warning">Q1</span>'
 pub_date:       "2024"
 scholar_pub_id: "4_KIgHkAAAAJ:qjMakFHDy7sC"
+topic:          biomedical
+art:            samdpcr
+summary: >-
+  Quantifies nucleic acids with the zero-shot Segment Anything Model, with no training, in under 4 seconds and with accuracy above 97.10%.
 
   
 authors:

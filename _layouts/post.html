@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 220 | plus: 1 -%}
+<article class="post">
+    <header class="post-head">
+        <a class="more more--back" href="{{ '/blog/' | relative_url }}">{% include icon.html name='arrow' %} Blog</a>
+        <h1>{{ page.title }}</h1>
+        {% if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
+        <p class="meta">
+            <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+            <span>{{ minutes }} min read</span>
+            {% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}
+        </p>
+    </header>
+    {% if page.cover or page.art %}
+    <div class="post-cover">{% include cover.html item=page %}</div>
+    {% endif %}
+    <div class="prose">
+        {{ content }}
+    </div>
+    {% if page.previous or page.next %}
+    <nav class="post-nav" aria-label="More posts">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Earlier</span>{{ page.previous.title }}</a>{% endif %}
+        {% if page.next %}<a class="post-nav__next" href="{{ page.next.url | relative_url }}"><span>Later</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+</article>
