@@ -1,7 +1,7 @@
 {%- assign p = site.data.profile -%}
 <ul class="links">
-    <li><a href="mailto:{{ p.email | encode_email }}">{% include icon.html name='email' %}<span>{{ p.email | replace: "@", " (at) " }}</span></a></li>
-    {% if p.gscholar %}<li><a href="https://scholar.google.com/citations?user={{ p.gscholar }}&hl=en" target="_blank" rel="noopener">{% include icon.html name='scholar' %}<span>Google Scholar</span></a></li>{% endif %}
+    <li><a href="mailto:{{ p.email | encode_email }}">{% include icon.html name='email' %}<span class="wide-label">{{ p.email | replace: "@", " (at) " }}</span><span class="narrow-label">Email</span></a></li>
+    {% if p.gscholar %}<li><a href="https://scholar.google.com/citations?user={{ p.gscholar }}&hl=en" target="_blank" rel="noopener">{% include icon.html name='scholar' %}<span><span class="extra-label">Google </span>Scholar</span></a></li>{% endif %}
     {% if p.github %}<li><a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener">{% include icon.html name='github' %}<span>GitHub</span></a></li>{% endif %}
     {% if p.resume %}<li><a href="{{ p.resume | relative_url }}" target="_blank" rel="noopener">{% include icon.html name='link' %}<span>Curriculum vitae</span></a></li>{% endif %}
     {% if p.linkedin %}<li><a href="https://www.linkedin.com/in/{{ p.linkedin }}" target="_blank" rel="noopener">{% include icon.html name='linkedin' %}<span>LinkedIn</span></a></li>{% endif %}

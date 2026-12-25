@@ -1,16 +1,20 @@
 # Research areas used as filters on the publications page.
 # Set `topic: <id>` in a file under _publications/ to place a paper in an area.
 # `short` is the label used where space is tight. Keep these to one short word so all
-# of them fit on one line on a phone.
+# of them fit on one line on a phone. `color` tints the badge on the homepage cards.
 - id: agents
   name: LLM agents
   short: Agents
+  color: "#6f93cf"
 - id: circuits
   name: Circuit intelligence
   short: Circuits
+  color: "#a39a4e"
 - id: generative
   name: Generative model evaluation
   short: GenAI
+  color: "#dd8a63"
 - id: biomedical
   name: Biomedical imaging
   short: Biomed
+  color: "#5f9c80"

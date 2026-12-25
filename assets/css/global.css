@@ -47,7 +47,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scrollbar-gutter: stable; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body {
     display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
     margin: 0;
@@ -70,7 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 html:not(.js) .js-only { display: none; }
 
 .wrap { width: 100%; max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
-main { flex: 1; padding-bottom: calc(var(--space) * 1.2); }
+main { flex: 1; padding-bottom: clamp(20px, 2.6vw, 32px); } /* lists above add their own 20-32px */
 .icon { width: 18px; height: 18px; flex: none; }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 8px 14px; background: var(--ink); color: var(--paper); border-radius: var(--radius); }
 .skip-link:focus { top: 12px; }
@@ -86,7 +86,17 @@ main { flex: 1; padding-bottom: calc(var(--space) * 1.2); }
 .hero__bio a:hover, .rows a:hover, .page-head a:hover, .prose a:hover { color: var(--accent); border-bottom-color: currentColor; }
 
 .count, .meta { font-size: .875rem; color: var(--ink-3); }
-.meta { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+/* Research area badge: one colour from _data/research.yml, tinted to suit either theme. */
+.topic {
+    --tint: var(--ink-3);
+    padding: 2px 10px; border-radius: 50px;
+    font-size: .8125rem; font-weight: 600; line-height: 1.55; white-space: nowrap;
+    color: color-mix(in srgb, var(--tint) 34%, var(--ink));
+    background: color-mix(in srgb, var(--tint) 24%, var(--paper));
+    transition: background .15s;
+}
+.topic:hover { background: color-mix(in srgb, var(--tint) 42%, var(--paper)); }
 .more {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: .9375rem; font-weight: 600; color: var(--accent); white-space: nowrap;
@@ -142,6 +152,7 @@ html:not(.js) .theme-toggle { display: none; }
 .links a { display: inline-flex; align-items: center; gap: 12px; padding: 5px 0; font-size: .9375rem; color: var(--ink-2); }
 .links a:hover { color: var(--accent); }
 .links .icon { width: 17px; height: 17px; }
+.narrow-label { display: none; }
 .hero__facts .links { margin-bottom: 14px; }
 .affiliation { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .875rem; line-height: 1.4; color: var(--ink-3); }
 .affiliation img { width: 36px; height: 36px; object-fit: contain; }
@@ -160,7 +171,7 @@ html:not(.js) .theme-toggle { display: none; }
 .tile { display: flex; flex-direction: column; min-width: 0; }
 .tile--lead { grid-column: span 2; }
 .tile__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding-top: 14px; }
-.tile h3 { margin-top: 6px; font-size: var(--text-tile); font-weight: 700; line-height: 1.3; }
+.tile h3 { margin-top: 8px; font-size: var(--text-tile); font-weight: 700; line-height: 1.3; }
 .tile .venue { margin-top: 8px; }
 .tile__text { max-width: 36em; margin-top: 8px; font-size: var(--text-small); line-height: 1.55; color: var(--ink-2); }
 .tile .pub-links { margin-top: auto; padding-top: 12px; }
@@ -275,7 +286,7 @@ html:not(.js) .theme-toggle { display: none; }
 .pub__summary { max-width: 44em; margin-top: 10px; font-size: var(--text-small); color: var(--ink-2); }
 
 /* ---------- Posts ---------- */
-.post { padding-top: clamp(28px, 4vw, 48px); }
+.post { padding-block: clamp(28px, 4vw, 48px) 24px; }
 .post-head { max-width: 720px; margin-inline: auto; }
 .post-head h1 { margin-top: 24px; font-size: var(--text-title); font-weight: 800; letter-spacing: -.028em; line-height: 1.1; }
 .post-lede { margin-top: 16px; font-size: 1.25rem; line-height: 1.45; color: var(--ink-2); }
@@ -313,14 +324,14 @@ html:not(.js) .theme-toggle { display: none; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--deep); color: #dfe4ee; }
-.footer__inner { align-items: baseline; padding-block: 48px; }
-.footer__name { font-size: 1.125rem; font-weight: 700; letter-spacing: -.015em; color: #fff; }
+.footer__inner { align-items: baseline; padding-block: 24px; }
+.footer__name { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.015em; color: #fff; }
 .footer__main { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
 .footer .links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .footer .links a { align-items: baseline; gap: 8px; padding: 0; color: #dfe4ee; }
 .footer .links .icon { width: 15px; height: 15px; transform: translateY(2px); }
 .footer .links a:hover { color: #f2dc92; }
-.footer__meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .875rem; color: #a9b4c8; }
+.footer__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8125rem; color: #a9b4c8; }
 
 /* ---------- Motion ---------- */
 .art-draw { stroke-dasharray: 1; }
@@ -362,6 +373,13 @@ html:not(.js) .theme-toggle { display: none; }
     .gallery .tile:last-child:nth-child(even) { grid-column: 1 / -1; }
     .gallery .tile:last-child:nth-child(even) .tile__media { aspect-ratio: 2 / 1; }
 }
+@media (max-width: 1240px) {
+    .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; }
+    .footer__main { display: contents; }
+}
+@media (max-width: 960px) {
+    .footer__name { display: none; } /* it is already in the header */
+}
 @media (max-width: 920px) {
     /* The portrait sits beside the name, and the introduction runs the full width below. */
     .hero {
@@ -380,8 +398,6 @@ html:not(.js) .theme-toggle { display: none; }
     .rows, .post-rows li { grid-template-columns: 148px minmax(0, 1fr); }
     .blog-empty { --margin: 148px; }
     .pub { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-    .footer__inner { display: block; }
-    .footer__main { margin-top: 14px; }
 }
 
 /* ---------- Phones: one column ---------- */
@@ -402,6 +418,7 @@ html:not(.js) .theme-toggle { display: none; }
     .hero .links { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 18px 0 0; }
     .hero .links a { gap: 8px; }
     .hero__bio { margin-top: 18px; }
+    .hero h1 { font-size: clamp(1.5rem, 7.8vw, 2.25rem); } /* the name fits one line beside the portrait */
 
     .gallery, .rows, .post-rows li, .pub { display: block; }
     .tile + .tile { margin-top: 40px; }
@@ -416,6 +433,15 @@ html:not(.js) .theme-toggle { display: none; }
 
     .pub__body { margin-top: 18px; }
     .pub__body:only-child { margin-top: 0; }
+}
+/* The contact links stay on one line: "Email" stands in for the address. */
+@media (max-width: 540px) {
+    .wide-label { display: none; }
+    .narrow-label { display: inline; }
+    .footer__inner { padding-block: 20px; }
+}
+@media (max-width: 385px) {
+    .extra-label { display: none; }
 }
 @media (max-width: 400px) {
     .topbar__inner { gap: 14px; }
