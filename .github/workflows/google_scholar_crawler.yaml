@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
 
@@ -33,6 +33,10 @@ jobs:
         id: fetch
         continue-on-error: true
         run: python -u google_scholar_crawler/main.py
+
+      - name: Warn if the numbers were not refreshed
+        if: steps.fetch.outcome != 'success'
+        run: echo "::warning title=Citations not updated::Google Scholar could not be read from GitHub. Run google_scholar_crawler/main.py on your own computer and push the result."
 
       - name: Commit and push if changed
         if: steps.fetch.outcome == 'success'

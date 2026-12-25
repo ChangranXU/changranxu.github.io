@@ -2,8 +2,8 @@
   "scholar_id": "4_KIgHkAAAAJ",
   "name": "Changran Xu",
   "affiliation": "TheChinese University of Hong Kong",
-  "citedby": 208,
-  "citedby5y": 208,
+  "citedby": 209,
+  "citedby5y": 209,
   "hindex": 7,
   "hindex5y": 7,
   "i10index": 6,
@@ -11,7 +11,7 @@
   "cites_per_year": {
     "2024": 6,
     "2025": 55,
-    "2026": 145
+    "2026": 146
   },
   "publications": [
     {
@@ -53,7 +53,7 @@
       "id": "4_KIgHkAAAAJ:IjCSPb-OGe4C",
       "title": "Deepcircuitx: A comprehensive repository-level dataset for rtl code understanding, generation, and ppa analysis",
       "year": "2025",
-      "citations": 34,
+      "citations": 35,
       "authors": [
         "Z Li",
         "C Xu",
@@ -184,5 +184,5 @@
     }
   ],
   "fetched_via": "html",
-  "updated": "2026-12-23 03:29:00 UTC"
+  "updated": "2026-12-25 06:44:46 UTC"
 }

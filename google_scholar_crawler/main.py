@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Fetch Google Scholar citation stats and write the files the site uses.
 
-Google Scholar has no public API, so this job scrapes the public author
-profile. The scholarly library is tried first because it already works on
-GitHub-hosted runners; a single-page HTML parse is the fallback.
+Google Scholar has no public API, so this job reads the public author profile
+page, with the scholarly library as a fallback. If Google refuses the request
+(access denied or a CAPTCHA) the job stops at once: retrying would not help, and
+scholarly would wait for a person to solve the CAPTCHA until the job is killed.
+Google often refuses GitHub-hosted runners but answers an ordinary computer.
 Failed fetches leave the previously committed files in place.
 """
 
@@ -75,6 +77,10 @@ def previous_citedby(previous: dict[str, Any] | None) -> int | None:
     return int(value) if isinstance(value, int) else None
 
 
+class ScholarRefused(RuntimeError):
+    """Google Scholar declined to answer this machine."""
+
+
 def fetch_via_html(sid: str) -> dict[str, Any]:
     response = requests.get(
         PROFILE_URL.format(id=sid),
@@ -85,7 +91,11 @@ def fetch_via_html(sid: str) -> dict[str, Any]:
         },
         timeout=30,
     )
+    if response.status_code in (403, 429):
+        raise ScholarRefused(f"Google Scholar refused the request (HTTP {response.status_code})")
     response.raise_for_status()
+    if "gs_captcha_ccl" in response.text or 'id="recaptcha"' in response.text:
+        raise ScholarRefused("Google Scholar asked for a CAPTCHA")
     author = parse_author_profile(response.text, sid)
     author["fetched_via"] = "html"
     return author
@@ -103,14 +113,14 @@ def fetch_via_scholarly(sid: str) -> dict[str, Any]:
 
 def fetch_author(sid: str) -> dict[str, Any]:
     errors: list[str] = []
-    # scholarly is the path that already succeeds on GitHub-hosted runners.
-    # A single-page HTML scrape is the fallback if scholarly cannot import or fill.
     for attempt in range(1, RETRIES + 1):
-        for fetcher in (fetch_via_scholarly, fetch_via_html):
+        for fetcher in (fetch_via_html, fetch_via_scholarly):
             try:
                 print(f"[{attempt}/{RETRIES}] trying {fetcher.__name__}", flush=True)
                 author = fetcher(sid)
                 return enrich_publication_metadata(sid, author)
+            except ScholarRefused:
+                raise
             except Exception as exc:
                 errors.append(f"{fetcher.__name__} attempt {attempt}: {exc}")
                 print(errors[-1], file=sys.stderr, flush=True)
