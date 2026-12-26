@@ -1,4 +1,7 @@
+import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import main
@@ -38,6 +41,27 @@ class FetchAuthorTest(unittest.TestCase):
         with mock.patch.object(main, "fetch_via_html", fetch_via_html), \
              mock.patch.object(main, "fetch_via_scholarly", fetch_via_scholarly):
             self.assertEqual(main.fetch_author("someone"), author)
+
+    def run_main(self, outcome):
+        """Run main() with a stubbed fetch and return (exit code, step output)."""
+        def fetch_author(sid):
+            raise outcome
+
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "output"
+            with mock.patch.object(main, "fetch_author", fetch_author), \
+                 mock.patch.object(main, "write_outputs") as write, \
+                 mock.patch.object(main.traceback, "print_exc"), \
+                 mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+                code = main.main()
+            write.assert_not_called()
+            return code, output.read_text() if output.exists() else ""
+
+    def test_a_refusal_is_not_an_error(self):
+        self.assertEqual(self.run_main(main.ScholarRefused("refused")), (0, "refreshed=false\n"))
+
+    def test_a_real_failure_is_an_error(self):
+        self.assertEqual(self.run_main(RuntimeError("page changed")), (1, ""))
 
 
 if __name__ == "__main__":

@@ -2,8 +2,8 @@
   "scholar_id": "4_KIgHkAAAAJ",
   "name": "Changran Xu",
   "affiliation": "TheChinese University of Hong Kong",
-  "citedby": 209,
-  "citedby5y": 209,
+  "citedby": 213,
+  "citedby5y": 213,
   "hindex": 7,
   "hindex5y": 7,
   "i10index": 6,
@@ -11,14 +11,14 @@
   "cites_per_year": {
     "2024": 6,
     "2025": 55,
-    "2026": 146
+    "2026": 150
   },
   "publications": [
     {
       "id": "4_KIgHkAAAAJ:UeHWp8X0CEIC",
       "title": "DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model",
       "year": "2025",
-      "citations": 50,
+      "citations": 51,
       "authors": [
         "Y Liu",
         "XU Changran",
@@ -53,7 +53,7 @@
       "id": "4_KIgHkAAAAJ:IjCSPb-OGe4C",
       "title": "Deepcircuitx: A comprehensive repository-level dataset for rtl code understanding, generation, and ppa analysis",
       "year": "2025",
-      "citations": 35,
+      "citations": 37,
       "authors": [
         "Z Li",
         "C Xu",
@@ -91,7 +91,7 @@
       "id": "4_KIgHkAAAAJ:Y0pCki6q_DkC",
       "title": "Deeprtl2: A versatile model for rtl-related tasks",
       "year": "2025",
-      "citations": 20,
+      "citations": 21,
       "authors": [
         "Y Liu",
         "H Zhang",
@@ -184,5 +184,5 @@
     }
   ],
   "fetched_via": "html",
-  "updated": "2026-12-25 06:44:46 UTC"
+  "updated": "2026-12-25 23:58:32 UTC"
 }

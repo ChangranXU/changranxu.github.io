@@ -189,7 +189,16 @@ def write_outputs(author: dict[str, Any]) -> None:
     )
 
 
+def report(refreshed: bool) -> None:
+    """Tell a GitHub Actions run whether there are new numbers to commit."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as output:
+            output.write(f"refreshed={str(refreshed).lower()}\n")
+
+
 def main() -> int:
+    """Exit 0 when refreshed or refused by Google, 1 when something is broken."""
     sid = scholar_id()
     previous = load_previous()
     old_citedby = previous_citedby(previous)
@@ -197,6 +206,10 @@ def main() -> int:
 
     try:
         author = fetch_author(sid)
+    except ScholarRefused as exc:
+        print(f"{exc}. Keeping previously committed citation files.", flush=True)
+        report(refreshed=False)
+        return 0
     except Exception:
         traceback.print_exc()
         print("Keeping previously committed citation files.", flush=True)
@@ -225,6 +238,7 @@ def main() -> int:
         f"linked={summary['linked']}",
         flush=True,
     )
+    report(refreshed=True)
     return 0
 
 

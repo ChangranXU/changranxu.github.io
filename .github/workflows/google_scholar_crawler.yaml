@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -31,15 +31,14 @@ jobs:
 
       - name: Fetch Google Scholar citations
         id: fetch
-        continue-on-error: true
         run: python -u google_scholar_crawler/main.py
 
-      - name: Warn if the numbers were not refreshed
-        if: steps.fetch.outcome != 'success'
-        run: echo "::warning title=Citations not updated::Google Scholar could not be read from GitHub. Run google_scholar_crawler/main.py on your own computer and push the result."
+      - name: Say so if Google refused
+        if: steps.fetch.outputs.refreshed != 'true'
+        run: echo "::warning title=Citations not updated::Google Scholar refused GitHub's servers, so the current numbers were kept. Run google_scholar_crawler/main.py on your own computer to refresh them."
 
       - name: Commit and push if changed
-        if: steps.fetch.outcome == 'success'
+        if: steps.fetch.outputs.refreshed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
